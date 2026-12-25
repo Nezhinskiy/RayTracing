@@ -223,18 +223,18 @@ class N_SF5(Material):
         return 32.25
 
 class N_SF6(Material):
-    """ All data from https://refractiveindex.info/tmp/data/glass/schott/N-SF6HT.html """
+    """ All data from https://refractiveindex.info/tmp/data/glass/schott/N-SF6.html """
     @classmethod
     def n(cls, wavelength):
         if wavelength > 10 or wavelength < 0.01:
             raise ValueError("Wavelength must be in microns")
         x = wavelength
-        n=(1+1.55912923/(1-0.0121481001/x**2)+0.284246288/(1-0.0534549042/x**2)+0.968842926/(1-112.174809/x**2))**.5
+        n=(1+1.77931763/(1-0.0133714182/x**2)+0.338149866/(1-0.0617533621/x**2)+2.08734474/(1-174.01759/x**2))**.5
         return n
 
     @classmethod
     def abbeNumber(cls):
-        return 29.51
+        return 25.36
 
 
 class N_SF6HT(Material):

@@ -34,6 +34,17 @@ class TestMaterialSubclasses(envtest.RaytracingTestCase):
             self.assertIsNotNone(material().abbeNumber())
             self.assertIsNotNone(material().Vd())
 
+    def testNSF6(self):
+        # SCHOTT N-SF6: nd = 1.80518, Vd = 25.36 (N-SF6HT has the same index)
+        # https://www.schott.com/shop/advanced-optics/en/Optical-Glass/N-SF6/c/glass-N-SF6
+        self.assertAlmostEqual(N_SF6.n(0.5875618), 1.80518, 5)
+        self.assertEqual(N_SF6.abbeNumber(), 25.36)
+
+    def testNSF6DoubletFocalLength(self):
+        # N-BAF10 and N-SF6; the nominal focal length is 50 mm
+        focalLength = thorlabs.AC254_050_AB().effectiveFocalLengths().f1
+        self.assertAlmostEqual(focalLength, 50.0, delta=0.5)
+
     def testMaterialSubclassesTypeError(self):
         fails = []
         for material in self.materials:
@@ -65,7 +76,7 @@ class TestMaterialSubclasses(envtest.RaytracingTestCase):
                              'N_SF6HT': 1.8033, 'N_SF10': 1.7267, 'N_SF11': 1.7829, 'N_BAF10': 1.6692,
                              'E_BAF11': 1.6659, 'N_BAK1': 1.5719, 'N_BAK4': 1.5682, 'FK51A': 1.4862, 'LAFN7': 1.7482,
                              'N_LASF9': 1.8486,'N_LAK22': 1.6504, 'N_SSK5': 1.6576, 'E_FD10': 1.7267,
-                             'FusedSilica': 1.4580,'N_SF6':1.7159, 'N_SF8':1.6876,'N_SF57':1.8445, 'Air':1.0}
+                             'FusedSilica': 1.4580,'N_SF6':1.8033, 'N_SF8':1.6876,'N_SF57':1.8445, 'Air':1.0}
 
         for material in self.materials:
             name = material.__name__
